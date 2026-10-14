@@ -16,8 +16,13 @@ namespace KWeatherCore
 
 class CAPReferencePrivate;
 
-/** A reference to a previous CAP alert message.
- *  @see https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html §3.2.1
+/*!
+ * \class KWeatherCore::CAPReference
+ * \inmodule KWeatherCore
+ * \brief The CAPReference class represents a reference to a previous CAP alert message.
+ *
+ * This class represents a reference to a previous CAP alert message.
+ * See \l{https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html}{Common Alerting Protocol Version 1.2} §3.2.1
  */
 class KWEATHERCORE_EXPORT CAPReference
 {
@@ -37,8 +42,20 @@ public:
 
     bool operator==(const CAPReference &other) const;
 
+    /*!
+     * \property KWeatherCore::CAPReference::sender
+     * \brief The identifier of the sender of the alert.
+     */
     QString sender() const;
+    /*!
+     * \property KWeatherCore::CAPReference::identifier
+     * \brief Text uniquely identifying this message, assigned by the sender.
+     */
     QString identifier() const;
+    /*!
+     * \property KWeatherCore::CAPReference::sent
+     * \brief The date and time sent.
+     */
     QDateTime sent() const;
 
 private:

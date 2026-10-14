@@ -19,17 +19,23 @@ namespace KWeatherCore
 class LocationQueryResult;
 class LocationQueryReplyPrivate;
 
-/** Asynchronous reply for a location query.
- *  @see LocationQuery
- *  @since 0.6
+/*!
+ * \class KWeatherCore::LocationQueryReply
+ * \inmodule KWeatherCore
+ * \brief The LocationQueryReply contains an asynchronous reply for a location query.
+ *
+ * This class contains an asynchronous reply for a location query.
+ * \sa LocationQuery
+ * \since 0.6
  */
 class KWEATHERCORE_EXPORT LocationQueryReply : public Reply
 {
 public:
     ~LocationQueryReply() override;
 
-    /** Result of the location query.
-     *  Can be none, one or multiple elements.
+    /*!
+     * Returns the result of the location query.
+     * Can be none, one or multiple elements.
      */
     const std::vector<LocationQueryResult> &result() const;
 

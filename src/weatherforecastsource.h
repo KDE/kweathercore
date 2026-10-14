@@ -21,13 +21,14 @@ namespace KWeatherCore
 class LocationQueryResult;
 class WeatherForecastSourcePrivate;
 
-/**
- * @short The WeatherForecastSource class is intended for query weather
- * information about a location
+/*!
+ * \class KWeatherCore::WeatherForecastSource
+ * \inmodule KWeatherCore
+ * \brief The WeatherForecastSource class is intended for querying weather
+ * information about a location.
  *
- * @see WeatherForecast, PendingWeatherForecast
- *
- * @author Han Young <hanyoung@protonmail.com>
+ * This class queries weather information about a location.
+ * \sa WeatherForecast, PendingWeatherForecast
  */
 class KWEATHERCORE_EXPORT WeatherForecastSource : public QObject
 {
@@ -36,26 +37,24 @@ public:
     explicit WeatherForecastSource(QObject *parent = nullptr);
     ~WeatherForecastSource() override;
 
-    /**
-     * requestData
-     * @param latitude
-     * @param longitude
-     * @return it is the client's responsibility to delete the
-     * PendingWeatherForecast afterhand to avoid memory leak.
+    /*!
+     * Returns the PendingWeatherForecast for \a latitude, \a longitude
+     * It is the client's responsibility to delete the
+     * PendingWeatherForecast afterhand to avoid a memory leak.
      */
     PendingWeatherForecast *requestData(double latitude, double longitude);
 
-    /**
-     * requestData
-     * @param result
-     * @return it is the client's responsibility to delete the
-     * PendingWeatherForecast afterhand to avoid memory leak.
+    /*!
+     * Returns the PendingWeatherForecast for the location query \a result.
+     * It is the client's responsibility to delete the
+     * PendingWeatherForecast afterhand to avoid a memory leak.
      */
     PendingWeatherForecast *requestData(const KWeatherCore::LocationQueryResult &result);
 
-    /** Set the network access manager to use for network operations.
-     *  If not set, an instance is created internally.
-     *  Ownership is not transferred.
+    /*!
+     * Sets the network access manager to use for network operations to \a nam.
+     * If not set, an instance is created internally.
+     * Ownership is not transferred.
      */
     void setNetworkAccessManager(QNetworkAccessManager *nam);
 

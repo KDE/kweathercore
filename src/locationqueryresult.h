@@ -13,14 +13,14 @@
 #include <optional>
 namespace KWeatherCore
 {
-/**
- * @short Class represents location query result
+/*!
+ * \class KWeatherCore::LocationQueryResult
+ * \inmodule KWeatherCore
+ * \brief The LocationQueryResult class represents a location query result.
  *
- * This is a class to hold general information about a location
+ * This is a class to hold general information about a location.
  *
- * @see LocationQuery
- *
- * @author Han Young <hanyoung@protonmail.com>
+ * \sa LocationQuery
  */
 class KWEATHERCORE_EXPORT LocationQueryResult
 {
@@ -35,15 +35,11 @@ class KWEATHERCORE_EXPORT LocationQueryResult
 public:
     // for QMetaType
     LocationQueryResult();
-    /**
-     * LocationQueryResult construct location result with given data
-     * @param latitude latitude
-     * @param longitude longitude
-     * @param toponymName toponym name of location, detailed
-     * @param name display name, short
-     * @param countryCode country code, follow no standard but should be unique
-     * @param geonameId internal unique id
-     * @param subdivision state, province, or other country subdivision, Follows ISO 3166-2
+    /*!
+     * Constructs a location result with the given
+     * \a latitude, \a longitude, \a toponymName, \a name,
+     * \a countryCode, \a geonameId, and \a subdivision.
+     * \sa latitude, longitude, toponymName, name, countryCode, geonameId, subdivision.
      */
     LocationQueryResult(double latitude,
                         double longitude,
@@ -57,32 +53,51 @@ public:
     ~LocationQueryResult();
     LocationQueryResult &operator=(const LocationQueryResult &other);
     LocationQueryResult &operator=(LocationQueryResult &&other) noexcept;
+
+    /*!
+     * \property KWeatherCore::LocationQueryResult::latitude
+     * \brief The latitude of the location.
+     */
     double latitude() const;
 
+    /*!
+     * \property KWeatherCore::LocationQueryResult::longitude
+     * \brief The longitude of the location.
+     */
     double longitude() const;
-    /**
-     * toponym name of location, detailed
+
+    /*!
+     * \property KWeatherCore::LocationQueryResult::toponymName
+     * \brief The detailed toponym name of the location.
      */
     const QString &toponymName() const;
-    /**
-     * display name, short
+
+    /*!
+     * \property KWeatherCore::LocationQueryResult::name
+     * \brief The short display name of the location.
      */
     const QString &name() const;
-    /**
-     * country code, follow no standard but should be unique
+
+    /*!
+     * \property KWeatherCore::LocationQueryResult::countryCode
+     * \brief The country code, follows no standard but should be unique.
      */
     const QString &countryCode() const;
-    /**
-     * Translated name of the country.
+
+    /*!
+     * \property KWeatherCore::LocationQueryResult::countryName
+     * \brief The translated name of the country.
      */
     [[nodiscard]] QString countryName() const;
-    /**
-     * internal unique id
+
+    /*!
+     * \property KWeatherCore::LocationQueryResult::geonameId
+     * \brief The internal unique id.
      */
     const QString &geonameId() const;
 
-    /**
-     * Country subdivision such as state, province, etc. Follows ISO 3166-2
+    /*!
+     * Returns the country subdivision such as state, province, etc. Follows ISO 3166-2.
      */
     const std::optional<QString> &subdivision() const;
 

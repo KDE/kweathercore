@@ -118,6 +118,8 @@ if(BUILD_QCH)
         )
 endif()
 
+ecm_generate_qdoc(KWeatherCore kweathercore.qdocconf)
+
 include(ECMGeneratePriFile)
 ecm_generate_pri_file(
     BASE_NAME KWeatherCore

@@ -19,14 +19,14 @@ namespace KWeatherCore
 
 class DailyWeatherForecastPrivate;
 
-/**
- * @short Class represents weatherforecast in a day
+/*!
+ * \class KWeatherCore::DailyWeatherForecast
+ * \inmodule KWeatherCore
+ * \brief The DailyWeatherForecast class represents the weather forecast for a day.
  *
- * This is a class to hold general weather conditions and hourly forecast
- * in a day All QDate/DateTime are on the location's timezone
- * @see HourlyForecast
- *
- * @author Han Young <hanyoung@protonmail.com>
+ * This class holds general weather conditions and hourly forecasts
+ * for a day. All QDate/QDateTimes are in the location's timezone.
+ * \sa HourlyWeatherForecast
  */
 class KWEATHERCORE_EXPORT DailyWeatherForecast
 {
@@ -41,146 +41,138 @@ class KWEATHERCORE_EXPORT DailyWeatherForecast
     Q_PROPERTY(QString weatherDescription READ weatherDescription)
     Q_PROPERTY(QDateTime date READ dateTime)
 public:
-    /**
-     * Creates a invalid DailyWeatherForecast.
+    /*!
+     * Creates an invalid DailyWeatherForecast.
      */
     DailyWeatherForecast();
     explicit DailyWeatherForecast(const QDate &date);
     DailyWeatherForecast(const DailyWeatherForecast &other);
     ~DailyWeatherForecast();
     DailyWeatherForecast(DailyWeatherForecast &&other) noexcept;
-    /**
-     * Return a QJsonObject that can be converted back with
-     * DailyWeatherForecast::fromJson
+    /*!
+     * Returns this forecast as a QJsonObject.
+     * \sa fromJson
      */
     QJsonObject toJson() const;
-    /**
-     * Construct a DailyWeatherForecast from QJsonObject
+    /*!
+     * Constructs a DailyWeatherForecast from the QJsonObject \a obj.
+     * \sa toJson
      */
     static DailyWeatherForecast fromJson(const QJsonObject &obj);
-    /**
-     * set the maximum temperature of the day
-     * @param maxTemp maximum temperature of the day, in celsius
-     */
+
     void setMaxTemp(double maxTemp);
-    /**
-     * set the minimum temperature of the day
-     * @param minTemp minimum temperature of the day, in celsius
-     */
     void setMinTemp(double minTemp);
-    /**
-     * set the precipitation of the day
-     * @param precipitation precipitation of the day, in mm
-     */
     void setPrecipitation(double precipitation);
-    /**
-     * set the UvIndex of the day
-     * @param uvIndex 0-1
-     */
     void setUvIndex(double uvIndex);
-    /**
-     * set the humidity of the day
-     * @param humidity humidity of the day, in percentage
-     */
     void setHumidity(double humidity);
-    /**
-     * set the pressure of the day
-     * @param pressure pressure of the day, in hpa
-     */
     void setPressure(double pressure);
-    /**
-     * set the weather icon of the day
-     * @param icon
-     */
     void setWeatherIcon(const QString &icon);
-    /**
-     * set the weather description of the day
-     * @param description
-     */
     void setWeatherDescription(const QString &description);
-    /**
-     * set the date this object represents
-     * @param date
-     */
     void setDate(const QDate &date);
     void setDate(const QDateTime &date);
-    /**
-     * return maximum temperature
-     * @return maximum temperature, this value is initialized to the smallest
-     * value double can hold
+
+    /*!
+     * \property KWeatherCore::DailyWeatherForecast::maxTemp
+     * \brief The day's maximum temperature in degrees Celsius.
+     *
+     * Defaults to the highest value a double can hold.
      */
     double maxTemp() const;
-    /**
-     * return minimum temperature
-     * @return minimum temperature, this value is initialized to the largest
-     * value double can hold
+
+    /*!
+     * \property KWeatherCore::DailyWeatherForecast::minTemp
+     * \brief The day's minimum temperature in degrees Celsius.
+     *
+     * Defaults to the lowest value a double can hold.
      */
     double minTemp() const;
-    /**
-     * return precipitation
-     * @return this value is initialized to zero
+
+    /*!
+     * \property KWeatherCore::DailyWeatherForecast::precipitation
+     * \brief The day's precipitation amount in mm.
+     *
+     * Defaults to 0.
      */
     double precipitation() const;
-    /**
-     * return uvIndex
-     * @return this value is initialized to zero
+
+    /*!
+     * \property KWeatherCore::DailyWeatherForecast::uvIndex
+     * \brief The day's UV index in the range 0-1.
+     *
+     * Defaults to 0.
      */
     double uvIndex() const;
-    /**
-     * return humidity
-     * @return this value is initialized to zero
+
+    /*!
+     * \property KWeatherCore::DailyWeatherForecast::humidity
+     * \brief The day's relative humidity in percentage.
+     *
+     * Defaults to 0.
      */
     double humidity() const;
-    /**
-     * return pressure
-     * @return this value is initialized to zero
+
+    /*!
+     * \property KWeatherCore::DailyWeatherForecast::pressure
+     * \brief The day's pressure in hPa.
+     *
+     * Defaults to 0.
      */
     double pressure() const;
-    /**
-     * return weather icon
-     * @return weather icon, can be empty string if constructed without data
+
+    /*!
+     * \property KWeatherCore::DailyWeatherForecast::weatherIcon
+     * \brief The day's weather icon name.
+     *
+     * Defaults to "weather-none-available".
      */
     const QString &weatherIcon() const;
-    /**
-     * return weather description
-     * @return weather description, can be empty string if constructed without
-     * data
+
+    /*!
+     * \property KWeatherCore::DailyWeatherForecast::weatherDescription
+     * \brief The day's weather description.
+     *
+     * Defaults to "Unknown".
      */
     const QString &weatherDescription() const;
-    /**
-     * return date this object represents
-     * @return date, date can be invalid if constructed without data
+
+    /*!
+     * Returns the date this forecast is for.
+     *
+     * Defaults to null.
+     * \sa dateTime
      */
     const QDate &date() const;
+
+    /*!
+     * \property KWeatherCore::DailyWeatherForecast::date
+     * \brief The date this forecast is for.
+     *
+     * Defaults to null.
+     */
     QDateTime dateTime() const;
-    /**
-     * returns all HourlyWeathreForecast belonged to this day
-     * @return all HourlyWeathreForecast belonged to this day
+
+    /*!
+     * Returns all HourlyWeatherForecasts belonging to this day.
      */
     const std::vector<HourlyWeatherForecast> &hourlyWeatherForecast() const;
-    /**
-     * overloaded version
-     * @param forecast
+
+    /*!
+     * Sets the list of hourly weather forecasts to \a forecast.
      */
     void setHourlyWeatherForecast(std::vector<HourlyWeatherForecast> &&forecast);
 
-    /**
-     * append hourly forecast, you can append valid hourly forecast into
-     * a invalid daily forecast, daily forecast becomes valid afterwards
-     * @param forecast make sure it's on the same day
-     * @return result DailyWeatherForecast
+    /*!
+     * Returns this daily forecast with the hourly forecast \a forecast,
+     * which should be for the same date, appended to it.
+     * Appending a valid hourly forecast to an invalid daily forecast will make it valid.
      */
     DailyWeatherForecast &operator+=(HourlyWeatherForecast &&forecast);
-    /**
-     * if on the same day
-     * @param forecast
-     * @return @c true if on the same day
+    /*!
+     * Returns \c true if \l date is the same as \a forecast's.
      */
     bool operator==(const DailyWeatherForecast &forecast) const;
-    /**
-     * if this is earlier than \param forecast
-     * @param forecast
-     * @return @c true if this is earlier than \param forecast
+    /*!
+     * Returns \c true if \l date is earlier than \a forecast's.
      */
     bool operator<(const DailyWeatherForecast &forecast) const;
 

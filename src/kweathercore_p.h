@@ -12,6 +12,11 @@
 #include <QDir>
 #include <QString>
 
+/*!
+ * \namespace KWeatherCore
+ * \inmodule KWeatherCore
+ * \brief Main namespace of KWeatherCore.
+ */
 namespace KWeatherCore
 {
 

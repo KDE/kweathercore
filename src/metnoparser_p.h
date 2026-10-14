@@ -16,8 +16,13 @@ class QTimeZone;
 namespace KWeatherCore
 {
 
-/** Parser for api.met.no replies.
- *  @internal only exported for unit tests
+/*!
+ * \internal
+ * \class KWeatherCore::MetNoParser
+ * \inmodule KWeatherCore
+ * \brief Parser for api.met.no replies.
+ *
+ * Internal, only exported for unit tests.
  */
 class MetNoParser
 {

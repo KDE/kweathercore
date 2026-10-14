@@ -17,19 +17,38 @@ class QJsonObject;
 namespace KWeatherCore
 {
 Q_NAMESPACE_EXPORT(KWEATHERCORE_EXPORT)
+/*!
+ * \enum KWeatherCore::WindDirection
+ * \value N
+ *        North
+ * \value NW
+ *        North-west
+ * \value W
+ *        West
+ * \value SW
+ *        South-west
+ * \value S
+ *        South
+ * \value SE
+ *        South-east
+ * \value E
+ *        East
+ * \value NE
+ *        North-east
+ */
 enum class WindDirection { N, NW, W, SW, S, SE, E, NE };
 Q_ENUM_NS(WindDirection)
 
 class HourlyWeatherForecastPrivate;
 
-/**
- * @short Class represents weatherforecast in a hour
+/*!
+ * \class KWeatherCore::HourlyWeatherForecast
+ * \inmodule KWeatherCore
+ * \brief The HourlyWeatherForecast class represents the weather forecast for a hour.
  *
- * This is a class to hold hourly forecast
+ * This class holds an hourly forecast.
  *
- * @see DailyWeatherForecast
- *
- * @author Han Young <hanyoung@protonmail.com>
+ * \sa DailyWeatherForecast
  */
 class KWEATHERCORE_EXPORT HourlyWeatherForecast
 {
@@ -49,8 +68,8 @@ class KWEATHERCORE_EXPORT HourlyWeatherForecast
     Q_PROPERTY(qreal precipitationAmount READ precipitationAmount)
     Q_PROPERTY(qreal dewPointTemperature READ dewPointTemperature)
 public:
-    /**
-     * HourlyWeatherForecast construct a null forecast
+    /*!
+     * Constructs a null forecast.
      */
     HourlyWeatherForecast();
     explicit HourlyWeatherForecast(const QDateTime &date);
@@ -58,141 +77,135 @@ public:
     HourlyWeatherForecast(HourlyWeatherForecast &&other) noexcept;
     ~HourlyWeatherForecast();
 
-    /**
-     * convert this to QJsonObject
+    /*!
+     * Returns this forecast converted to a QJsonObject.
+     * \sa fromJson
      */
     QJsonObject toJson() const;
-    /**
-     * construct from QJsonObject
+    /*!
+     * Constructs this from the QJsonObject \a obj.
+     * \sa toJson
      */
     static HourlyWeatherForecast fromJson(const QJsonObject &obj);
-    /**
-     * date of the forecast
-     * @return
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::date
+     * \brief The date of the forecast.
      */
     const QDateTime &date() const;
-    /**
-     * set date
-     */
     void setDate(const QDateTime &date);
-    /**
-     * weather description
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::weatherDescription
+     * \brief The weather description.
      */
     const QString &weatherDescription() const;
-    /**
-     * set weather description
-     */
     void setWeatherDescription(const QString &weatherDescription);
-    /**
-     * weather icon, breeze icon if construct by WeatherForecastSource
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::weatherIcon
+     * \brief The weather icon name.
+     *
+     * A Breeze icon if constructed by WeatherForecastSource.
      */
     const QString &weatherIcon() const;
-    /**
-     * set weather icon
-     */
     void setWeatherIcon(const QString &weatherIcon);
-    /**
-     * icon without "day" or "night" attached
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::neutralWeatherIcon
+     * \brief The weather icon name without "day" or "night" attached.
      */
     const QString &neutralWeatherIcon() const;
-    /**
-     * set neutral weatherIcon
-     */
     void setNeutralWeatherIcon(const QString &neutralWeatherIcon);
-    /**
-     * internal symbolcode from api, normally you can ignore this
+
+    /*!
+     * \internal
+     * Returns the internal icon symbolcode from api.met.no, normally you can ignore this.
      */
     const QString &symbolCode() const;
-    /**
-     * set internal symbolcode from api, normally you can ignore this
+    /*!
+     * \internal
+     * Sets the internal icon symbolcode from api.met.no to \a symbolCode, normally you can ignore this.
      */
     void setSymbolCode(const QString &symbolCode);
-    /**
-     * temperature in celsius
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::temperature
+     * \brief The temperature in degrees Celsius.
      */
     double temperature() const;
-    /**
-     * set temperature in celsius
-     */
     void setTemperature(double temperature);
-    /**
-     * pressure in hpa
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::pressure
+     * \brief The pressure in hPa.
      */
     double pressure() const;
-    /**
-     * set pressure in hpa
-     */
     void setPressure(double pressure);
-    /**
-     * Wind direction in degree.
-     * That is, the direction the wind is coming from.
-     * @see https://en.wikipedia.org/wiki/Wind_direction
-     * @see windDirectionCardinal
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::windDirectionDegree
+     * \brief The direction the wind is coming from in degrees.
+     *
+     * \sa https://en.wikipedia.org/wiki/Wind_direction
+     * \sa windDirectionCardinal
      */
     double windDirectionDegree() const;
-    /**
-     * Sets the wind direction in degree.
-     * @see windDirectionDegree
-     */
     void setWindDirectionDegree(double windDirection);
-    /**
-     * Cardinal wind direction.
-     * That is, the cardinal direction the wind is coming from.
-     * @see windDirectionDegree
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::windDirectionCardinal
+     * \brief The cardinal direction the wind is coming from.
+     *
+     * \sa windDirectionDegree
      */
     WindDirection windDirectionCardinal() const;
-    /**
-     * wind speed in km/h
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::windSpeed
+     * \brief The wind speed in km/h.
      */
     double windSpeed() const;
-    /**
-     * set wind speed in km/h
-     */
     void setWindSpeed(double windSpeed);
-    /**
-     * humidity in percentage
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::humidity
+     * \brief The relative humidity percentage.
      */
     double humidity() const;
-    /**
-     * set humidity in percentage
-     */
     void setHumidity(double humidity);
-    /**
-     * fog in percentage
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::fog
+     * \brief The fog percentage.
      */
     double fog() const;
-    /**
-     * set fog in percentage
-     */
     void setFog(double fog);
-    /**
-     * uv index, 0-1
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::uvIndex
+     * \brief The UV index in the range 0-1.
      */
     double uvIndex() const;
-    /**
-     * set uv index, 0-1
-     */
     void setUvIndex(double uvIndex);
-    /**
-     * precipitation in mm
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::precipitationAmount
+     * \brief The precipitation amount in mm.
      */
     double precipitationAmount() const;
-    /**
-     * set precipitation in mm
-     */
     void setPrecipitationAmount(double precipitationAmount);
-    /**
-     * dew point temperature in celsius
-     * @since 26.08
+
+    /*!
+     * \property KWeatherCore::HourlyWeatherForecast::dewPointTemperature
+     * \brief The dew point in degrees Celsius.
+     * \since 26.08
      */
     double dewPointTemperature() const;
-    /**
-     * set dew point temperature in celsius
-     * @since 26.08
-     */
     void setDewPointTemperature(double dewPointTemperature);
-    /**
-     * @return true if date, weather icon and description is same
+
+    /*!
+     * Returns true if \l date, \l weatherIcon, and \l weatherDescription are the same.
      */
     bool operator==(const KWeatherCore::HourlyWeatherForecast &) const;
     HourlyWeatherForecast &operator=(const HourlyWeatherForecast &other);

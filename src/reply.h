@@ -17,8 +17,13 @@ namespace KWeatherCore
 
 class ReplyPrivate;
 
-/** Base class for all asynchronous jobs.
- *  @since 0.6
+/*!
+ * \class KWeatherCore::Reply
+ * \inmodule KWeatherCore
+ * \brief The Reply class is the base class for all asynchronous jobs.
+ *
+ * This class is the bae for all asynchronous jobs.
+ * \since 0.6
  */
 class KWEATHERCORE_EXPORT Reply : public QObject
 {
@@ -26,25 +31,41 @@ class KWEATHERCORE_EXPORT Reply : public QObject
 public:
     ~Reply() override;
 
-    /** Possible error states of the job. */
+    /*!
+     * \enum KWeatherCore::Reply::Error
+     * Possible error states of the job.
+     * \value NoError
+     *        There was no error.
+     * \value NetworkError
+     *        Network operation failed
+     * \value RateLimitExceeded
+     *        Remote API rate limited exceeded
+     * \value NotFound
+     *        The queried information could not be found by the backend (e.g. unknown location).
+     * \value NoService
+     *        There is no service available for obtaining the requested information.
+     */
     enum Error {
         NoError,
-        NetworkError, ///< Network operation failed
-        RateLimitExceeded, ///< Remote API rate limited exceeded
-        NotFound, ///< The queried information could not be found by the backend (e.g. unknown location).
-        NoService, ///< There is no service available for obtaining the requested information.
+        NetworkError,
+        RateLimitExceeded,
+        NotFound,
+        NoService,
     };
 
-    /** Error state of the job. */
+    /*!
+     * Returns the error state of the job.
+     */
     Error error() const;
 
-    /** Error message of the job.
-     *  Only valid if error() returns something other than NoError.
+    /*!
+     * Returns the error message of the job.
+     * Only valid if \l error returns something other than \c NoError.
      */
     QString errorMessage() const;
 
 Q_SIGNALS:
-    /**
+    /*!
      * Emitted once the job has been finished, either successfully or with an error.
      *
      * Connect to this signal for every job you create to obtain its result and

@@ -19,15 +19,24 @@ class CAPNamedValue;
 class CAPReference;
 class CAPResource;
 
-/**
- * Parser for CAP Alert Messages
+/*!
+ * \class KWeatherCore::CAPParser
+ * \inmodule KWeatherCore
+ * \brief The CAPParser class is a parser for CAP alert messages.
  *
- * @see https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html
+ * This class parses CAP alert message data.
+ * See \l{https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html}{Common Alerting Protocol Version 1.2}
  */
 class KWEATHERCORE_EXPORT CAPParser
 {
 public:
+    /*!
+     * Creates a parser for \a data.
+     */
     explicit CAPParser(const QByteArray &data);
+    /*!
+     * Returns the parsed alert message.
+     */
     CAPAlertMessage parse();
 
 private:

@@ -16,14 +16,14 @@ namespace KWeatherCore
 class CAPAlertInfo;
 class CAPAlertMessagePrivate;
 class CAPReference;
-/**
- * @short Represents a single CAP Alert Message
+/*!
+ * \class KWeatherCore::CAPAlertMessage
+ * \inmodule KWeatherCore
+ * \brief The CAPAlertMessage class represents a single CAP Alert Message.
  *
  * This class contains the information of a parsed CAP alert message.
- * @see CAPAlertInfo
- * @see https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html $3.2.1
- *
- * @author Anjani Kumar <anjanik012@gmail.com>
+ * \sa CAPAlertInfo
+ * See \l{https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html}{Common Alerting Protocol Version 1.2} §3.2.1
  */
 class KWEATHERCORE_EXPORT CAPAlertMessage
 {
@@ -40,106 +40,177 @@ class KWEATHERCORE_EXPORT CAPAlertMessage
     Q_PROPERTY(std::vector<CAPAlertInfo> alertInfos READ alertInfos)
     Q_PROPERTY(quint64 preferredInfoIndexForLocale READ preferredInfoIndexForLocale)
 public:
-    /** The code denoting the appropriate handling of the alert message. */
+    /*!
+     * \enum KWeatherCore::CAPAlertMessage::Status
+     * The code denoting the appropriate handling of the alert message.
+     * \value UnknownStatus
+     *        (Default value if status is unknown.)
+     * \value Actual
+     *        Actionable by all targeted recipients
+     * \value Exercise
+     *        Actionable only by designated exercise participants
+     * \value System
+     *        For messages that support alert network internal functions
+     * \value Test
+     *        Technical testing only, all recipients disregard
+     * \value Draft
+     *        A preliminary template or draft, not actionable in its current form
+     */
     enum class Status {
         UnknownStatus,
-        Actual, ///< Actionable by all targeted recipients
-        Exercise, ///< Actionable only by designated exercise participants
-        System, //< For messages that support alert network internal functions
-        Test, ///< Technical testing only, all recipients disregard
-        Draft, ///< A preliminary template or draft, not actionable in its current form
+        Actual,
+        Exercise,
+        System,
+        Test,
+        Draft,
     };
     Q_ENUM(Status)
+
+    /*!
+     * \enum KWeatherCore::CAPAlertMessage::MessageType
+     * \value UnknownMessageType
+     *        (Default value if status is unknown.)
+     * \value Alert
+     *        Initial information requiring attention by targeted recipients
+     * \value Update
+     *        Updates and supercedes the earlier message(s) identified in references()
+     * \value Cancel
+     *        Cancels the earlier message(s) identified in references()
+     * \value Acknowledge
+     *        Acknowledges receipt and acceptance of the message(s) identified in references()
+     * \value Error
+     *        Indicates rejection of the message(s) identified in references()
+     */
     enum class MessageType {
         UnknownMessageType,
-        Alert, ///< Initial information requiring attention by targeted recipients
-        Update, ///< Updates and supercedes the earlier message(s) identified in references()
-        Cancel, ///< Cancels the earlier message(s) identified in references()
-        Acknowledge, ///< Acknowledges receipt and acceptance of the message(s) identified in references()
-        Error, ///< Indicates rejection of the message(s) identified in references()
+        Alert,
+        Update,
+        Cancel,
+        Acknowledge,
+        Error,
     };
     Q_ENUM(MessageType)
+
+    /*!
+     * \enum KWeatherCore::CAPAlertMessage::Scope
+     * \value UnknownScope
+     *        (Default value if scope is unknown.)
+     * \value Public
+     *        For general dissemination to unrestricted audiences
+     * \value Restricted
+     *        For dissemination only to users with a known operational requirement
+     * \value Private
+     *        For dissemination only to specified addresses
+     */
     enum class Scope {
         UnknownScope,
-        Public, ///< For general dissemination to unrestricted audiences
-        Restricted, ///< For dissemination only to users with a known operational requirement
-        Private, ///< For dissemination only to specified addresses
+        Public,
+        Restricted,
+        Private,
     };
     Q_ENUM(Scope)
 
-    /**
-     * Default constructor, Status, MsgType, Scope
-     * are set to Unknown
+    /*!
+     * Default constructor, Status, MessageType, Scope
+     * are set to Unknown.
      */
     CAPAlertMessage();
     CAPAlertMessage(const CAPAlertMessage &other);
     CAPAlertMessage(CAPAlertMessage &&other) noexcept;
     ~CAPAlertMessage();
 
-    /**
-     * Unique alert message identifier.
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::identifier
+     * \brief The unique alert message identifier.
      */
     QString identifier() const;
-    /**
-     * The identifier of the sender of the alert message.
+
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::sender
+     * \brief The identifier of the sender of the alert message.
      */
     QString sender() const;
-    /**
-     * The time and date of the origination of the alert message.
+
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::sentTime
+     * \brief The time and date of the origination of the alert message.
      */
     QDateTime sentTime() const;
-    /**
-     * The code denoting the appropriate handling of the alert message.
-     * Returns UnknownStatus if not set.
+
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::status
+     * \brief The code denoting the appropriate handling of the alert message.
+     *
+     * Defaults to \l UnknownStatus.
      */
     Status status() const;
-    /**
-     * The code denoting the nature of the alert message.
-     * Returns UnknownMsgType if not set.
+
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::messageType
+     * \brief The code denoting the nature of the alert message.
+     *
+     * Defaults to \l UnknownMessageType.
      */
     MessageType messageType() const;
-    /**
-     * The code denoting the intended distribution of the alert message.
-     * Returns UnknownScope if not set.
+
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::scope
+     * \brief The code denoting the intended distribution of the alert message.
+     *
+     * Defaults to \l UnknownScope.
      */
     Scope scope() const;
-    /**
-     *  Addressees of the alert, for messages with Private scope.
-     *  @since 25.12
+
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::addresses
+     * \brief The addressees of the alert, for messages with \l Private scope.
+     * \since 25.12
      */
     [[nodiscard]] QStringList addresses() const;
-    /**
-     * Feed-defined message codes.
-     * @since 25.12
+
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::codes
+     * \brief Feed-defined message codes.
+     * \since 25.12
      */
     [[nodiscard]] QStringList codes() const;
-    /**
-     * The text describing the purpose or significance of the alert message.
-     * Relevant for Exercise and Error status.
+
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::note
+     * \brief The text describing the purpose or significance of the alert message.
+     *
+     * Relevant for \l Exercise and \l Error status.
      */
     QString note() const;
-    /**
-     * The alert info elements of this alert message.
-     * @see CAPAlertInfo
+
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::alertInfos
+     * \brief The alert info elements of this alert message.
+     * \sa CAPAlertInfo
      */
     const std::vector<CAPAlertInfo> &alertInfos() const;
-    /** Index of the preferred CAPAlertInfo for the current locale in alertInfos.
-     *  @since 25.12
+
+    /*!
+     * \property KWeatherCore::CAPAlertMessage::preferredInfoIndexForLocale
+     * \brief The index of the preferred CAPAlertInfo for the current locale in alertInfos.
+     * \since 25.12
      */
     [[nodiscard]] std::size_t preferredInfoIndexForLocale() const;
-    /**
-     * References to previous CAP alert messages.
-     * Relevant for Update, Cancel and Ack message types.
+
+    /*!
+     * Returns references to previous CAP alert messages.
+     * Relevant for \l Update, \l Cancel and \l Acknowledge message types.
      */
     const std::vector<CAPReference> &references() const;
-    /**
-     * Reference of this CAP alert message.
-     * @see references()
+
+    /*!
+     * Returns the reference of this CAP alert message.
+     * \sa references
      */
     CAPReference ownReference() const;
 
-    ///@cond internal
-    // only for internal use by CAPParser
+    // Setters are only for internal use by CAPParser.
+
     void setIdentifier(const QString &identifier);
     void setSender(const QString &sender);
     void setSentTime(const QDateTime &dateTime);
@@ -151,7 +222,6 @@ public:
     void setNote(const QString &note);
     void addInfo(CAPAlertInfo &&alertInfo);
     void setReferences(std::vector<CAPReference> &&references);
-    ///@endcond
 
     CAPAlertMessage &operator=(const CAPAlertMessage &other);
     CAPAlertMessage &operator=(CAPAlertMessage &&other) noexcept;

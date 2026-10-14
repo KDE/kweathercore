@@ -19,23 +19,69 @@
 namespace KWeatherCore
 {
 
-/** A geographic coordinate as part of a polygon. */
+/*!
+ * \class KWeatherCore::CAPCoordinate
+ * \inmodule KWeatherCore
+ * \brief The CAPCoordinate class contains a geographic coordinate pair as part of a polygon.
+ *
+ * This class contains a pair of coordinates representing latitude and longitude.
+ */
 class CAPCoordinate
 {
 public:
+    /*!
+     * \variable KWeatherCore::CAPCoordinate::latitude
+     * \brief The latitude coordinate.
+     *
+     * Defaults to NAN.
+     */
     float latitude = NAN;
+    /*!
+     * \variable KWeatherCore::CAPCoordinate::longitude
+     * \brief The longitude coordinate.
+     *
+     * Defaults to NAN.
+     */
     float longitude = NAN;
 };
 
-/** Geographic polygon describing the target area of a CAP alert message. */
+/*!
+ * \typealias KWeatherCore::CAPPolygon
+ * Geographic polygon describing the target area of a CAP alert message.
+ * Synonym for std::vector<CAPCoordinate>.
+ */
 using CAPPolygon = std::vector<CAPCoordinate>;
 
-/** Geographic circle describing the target area of a CAP alert message. */
+/*!
+ * \class KWeatherCore::CAPCircle
+ * \inmodule KWeatherCore
+ * \brief The CAPCircle class represents a geographic circle describing the target area of a CAP alert message.
+ *
+ * This class contains a pair of coordinates and a radius that describe a circle.
+ */
 class KWEATHERCORE_EXPORT CAPCircle
 {
     Q_GADGET
+    /*!
+     * \property KWeatherCore::CAPCircle::latitude
+     * \brief The latitude of the center of this circle.
+     *
+     * Defaults to NAN.
+     */
     Q_PROPERTY(float latitude MEMBER latitude)
+    /*!
+     * \property KWeatherCore::CAPCircle::longitude
+     * \brief The longitude of the center of this circle.
+     *
+     * Defaults to NAN.
+     */
     Q_PROPERTY(float longitude MEMBER longitude)
+    /*!
+     * \property KWeatherCore::CAPCircle::radius
+     * \brief The radius of this circle in kilometers.
+     *
+     * Defaults to NAN.
+     */
     Q_PROPERTY(float radius MEMBER radius)
 
 public:
@@ -46,8 +92,13 @@ public:
 
 class CAPAreaPrivate;
 
-/** Affected area of a CAP alert message.
- *  @see https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html §3.2.4
+/*!
+ * \class KWeatherCore::CAPArea
+ * \inmodule KWeatherCore
+ * \brief The CAPArea class describes the affected area of a CAP alert message.
+ *
+ * This class describes the affected area of a CAP alert message.
+ * See \l{https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html}{Common Alerting Protocol Version 1.2} §3.2.4
  */
 class KWEATHERCORE_EXPORT CAPArea
 {
@@ -63,32 +114,45 @@ public:
     CAPArea &operator=(const CAPArea &other);
     CAPArea &operator=(CAPArea &&other) noexcept;
 
-    /** A text description of the message target area. */
+    /*!
+     * \property KWeatherCore::CAPArea::description
+     * \brief A text description of the message target area.
+     */
     QString description() const;
     void setDescription(const QString &areaDesc);
 
-    /** Geographic polygon(s) enclosing the message target area. */
+    /*!
+     * Returns geographic polygon(s) delineating the message target area.
+     */
     const std::vector<CAPPolygon> &polygons() const;
     void addPolygon(CAPPolygon &&polygon);
 
-    /** Geographic circles(s) enclosing the message target area. */
+    /*!
+     * Returns geographic circle(s) delineating the message target area.
+     */
     const std::vector<CAPCircle> &circles() const;
     void addCircle(CAPCircle &&circle);
 
-    /** Any geographically-based code to describe a message target area, as key/value pair. */
+    /*!
+     * Returns any geographically-based code to describe a message target area, as a key/value pair.
+     */
     const std::vector<CAPNamedValue> &geoCodes() const;
     void addGeoCode(CAPNamedValue &&geoCode);
 
-    /** The specific or minimum altitude of the affected area of the alert message.
-     *  The altitude measure is in feet above mean sea level.
-     *  If not set, NAN is returned.
+    /*!
+     * \property KWeatherCore::CAPArea::altitude
+     * \brief The specific or minimum altitude of the affected area in feet above mean sea level.
+     *
+     * Defaults to NAN.
      */
     float altitude() const;
     void setAltitude(float altitude);
 
-    /** The maximum altitude of the affected area of the alert message.
-     *  The altitude measure is in feet above mean sea level.
-     *  If not set, NAN is returned.
+    /*!
+     * \property KWeatherCore::CAPArea::ceiling
+     * \brief The maximum altitude of the affected area in feet above mean sea level.
+     *
+     * Defaults to NAN.
      */
     float ceiling() const;
     void setCeiling(float ceiling);

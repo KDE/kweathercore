@@ -18,13 +18,14 @@ class CAPAlertInfoPrivate;
 class CAPArea;
 class CAPResource;
 
-/**
- * @short Represents a single CAP alert message info element.
+/*!
+ * \class KWeatherCore::CAPAlertInfo
+ * \inmodule KWeatherCore
+ * \brief The CAPAlertInfo class represents a single CAP alert message info element.
  *
- * @see CAPAlertMessage
- * @see https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html §3.2.2
- * @author Han Young <hanyoung@protonmail.com>
- * @author Anjani Kumar <anjanik012@gmail.com>
+ * This class represents a CAP alert message info element.
+ * \sa CAPAlertMessage
+ * See \l{https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.html}{Common Alerting Protocol Version 1.2} §3.2.2
  */
 class KWEATHERCORE_EXPORT CAPAlertInfo
 {
@@ -52,6 +53,35 @@ class KWEATHERCORE_EXPORT CAPAlertInfo
     Q_PROPERTY(bool hasGeometry READ hasGeometry STORED false)
 
 public:
+    /*!
+     * \enum KWeatherCore::CAPAlertInfo::Category
+     * \value Unknown
+     *        (Default value if category is unknown.)
+     * \value Geophysical
+     *        Geophysical (inc. landslide)
+     * \value Meteorological
+     *        Meteorological (inc. flood)
+     * \value Safety
+     *        General emergency and public safety
+     * \value Security
+     *        Law enforcement, military, homeland and local/private security
+     * \value Rescue
+     *        Rescue and recovery
+     * \value Fire
+     *        Fire suppression and rescue
+     * \value Health
+     *        Medical and public health
+     * \value Environmental
+     *        Pollution and other environmental
+     * \value Transport
+     *        Public and private transportation
+     * \value Infrastructure
+     *        Utility, telecommunication, other non-transport infrastructure
+     * \value CBRNE
+     *        Chemical, Biological, Radiological, Nuclear, or High-Yield Explosive threat or attack
+     * \value Other
+     *        Other events
+     */
     enum class Category {
         Unknown = 0,
         Geophysical = 0b1,
@@ -69,13 +99,78 @@ public:
     };
     Q_DECLARE_FLAGS(Categories, Category)
     Q_FLAG(Categories)
+
+    /*!
+     * \enum KWeatherCore::CAPAlertInfo::Urgency
+     * \value Immediate
+     *        Responsive action SHOULD be taken immediately
+     * \value Expected
+     *        Responsive action SHOULD be taken soon (within the next hour)
+     * \value Future
+     *        Responsive action SHOULD be taken in the near future
+     * \value Past
+     *        Responsive action is no longer required
+     * \value UnknownUrgency
+     *        Urgency not known
+     */
     enum class Urgency { Immediate, Expected, Future, Past, UnknownUrgency };
     Q_ENUM(Urgency)
+
+    /*!
+     * \enum KWeatherCore::CAPAlertInfo::Severity
+     * \value Extreme
+     *        Extraordinary threat to life or property
+     * \value Severe
+     *        Significant threat to life or property
+     * \value Moderate
+     *        Possible threat to life or property
+     * \value Minor
+     *        Minimal to no known threat to life or property
+     * \value UnknownSeverity
+     *        Severity unknown
+     */
     enum class Severity { Extreme, Severe, Moderate, Minor, UnknownSeverity };
     Q_ENUM(Severity)
+
+    /*!
+     * \enum KWeatherCore::CAPAlertInfo::Certainty
+     * \value Observed
+     *        Determined to have occured or to be ongoing
+     * \value Likely
+     *        Likely (p > ~50%)
+     * \value Possible
+     *        Possible but not likely (p <= 50%)
+     * \value Unlikely
+     *        Not expected to occur (p ~ 0)
+     * \value UnknownCertainty
+     *        Certainty unknown
+     */
     enum class Certainty { Observed, Likely, Possible, Unlikely, UnknownCertainty };
     Q_ENUM(Certainty)
 
+    /*!
+     * \enum KWeatherCore::CAPAlertInfo::ResponseType
+     * \value UnknownResponseType
+     *        (Default if response type is unknown.)
+     * \value Shelter
+     *        Take shelter in place or per \l instruction
+     * \value Evacuate
+     *        Relocate as instructed in the \l instruction
+     * \value Prepare
+     *        Make preparations per the \l instruction
+     * \value Execute
+     *        Execute a pre-planned activity identified in \l instruction
+     * \value Avoid
+     *        Avoid the subject event as per the \l instruction
+     * \value Monitor
+     *        Attend to information sources as described in \l instruction
+     * \value Assess
+     *        Evaluate the information in this message. (This value SHOULD NOT be used in public warning applications.)
+     * \value AllClear
+     *        The subject event no longer poses a threat or concern and any follow on action is described in \l instruction
+     * \value None
+     *        No action recommended.
+     */
     enum class ResponseType {
         UnknownResponseType = 0,
         Shelter = 1 << 0,
@@ -95,105 +190,172 @@ public:
     CAPAlertInfo(const CAPAlertInfo &other);
     CAPAlertInfo(CAPAlertInfo &&other) noexcept;
     ~CAPAlertInfo();
-    /**
-     * The text denoting the type of the subject
-     * event of the alert message
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::event
+     * \brief The text denoting the type of the subject event.
      */
     QString event() const;
-    /**
-     * The effective time of the information of the alert message
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::effectiveTime
+     * \brief The effective time of the information of the alert message.
+     * \sa onsetTime, expireTime
      */
     QDateTime effectiveTime() const;
-    /**
-     * The onset time of the information of the alert message
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::onsetTime
+     * \brief The expected time of the beginning of the subject event.
+     * \sa effectiveTime, expireTime
      */
     QDateTime onsetTime() const;
-    /**
-     * The expire time of the information of the alert message
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::expireTime
+     * \brief The expiry time of the information of the alert message.
+     * \sa effectiveTime, onsetTime
      */
     QDateTime expireTime() const;
-    /**
-     * The text headline of the alert message
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::headline
+     * \brief The text headline of the alert message.
+     * \sa description, instruction
      */
     QString headline() const;
-    /**
-     * The description of the alert message
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::description
+     * \brief Description of the subject event.
+     * \sa headline, instruction
      */
     QString description() const;
-    /**
-     * The instruction of the alert message
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::instruction
+     * \brief Description of the recommended action to be taken by recipients of the alert message.
+     * \sa headline, description, responseTypes
      */
     QString instruction() const;
-    /**
-     * The sender of the alert message
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::sender
+     * \brief The identifier of the sender of the alert.
      */
     QString sender() const;
-    /**
-     * The code denoting the language of the info
-     * default to "en-US"
-     * @return Natural language identifier per [RFC 3066].
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::language
+     * \brief The code denoting the language of the info sub-element of the alert message.
+     *
+     * A natural language identifier per [RFC 3066].
+     * Defaults to "en-US".
+     * \sa languageDisplayName
      */
     QString language() const;
-    /** A human-readable representation of language().
-     *  @since 25.12
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::languageDisplayName
+     * \brief A human-readable representation of language().
+     * \since 25.12
+     * \sa language
      */
     [[nodiscard]] QString languageDisplayName() const;
-    /**
-     * The category of the alert message
-     * @return default to Unknown, value is bit or-ed
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::categories
+     * \brief The categories of the subject event.
+     *
+     * Defaults to \c Unknown.
      */
     Categories categories() const;
-    /**
-     * The urgency of the alert message
-     * @return default to UnknownUrgency
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::urgency
+     * \brief The urgency of the subject event.
+     *
+     * Defaults to \c UnknownUrgency.
+     * \sa severity, certainty
      */
     Urgency urgency() const;
-    /**
-     * The severity of the alert message
-     * @return default to UnknownSeverity
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::severity
+     * \brief The severity of the subject event.
+     *
+     * Defaults to \c UnknownSeverity.
+     * \sa urgency, certainty
      */
     Severity severity() const;
-    /**
-     * The certainty of the alert message
-     * @return default to UnknownCertainty
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::certainty
+     * \brief The certainty of the subject event.
+     *
+     * Defaults to \c UnknownCertainty.
+     * \sa urgency, severity
      */
     Certainty certainty() const;
-    /**
-     * Type of action recommended for the target audience of the alert.
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::responseTypes
+     * \brief The type of action recommended for the target audience of the alert.
+     * \sa instruction
      */
     ResponseTypes responseTypes() const;
-    /**
-     * Describing the contact for follow-up and confirmation of the alert message.
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::contact
+     * \brief A description of the contact for follow-up and confirmation of the alert message.
      */
     QString contact() const;
-    /**
-     * Link associating additional information with the alert message.
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::web
+     * \brief A link associating additional information with the alert message.
      */
     QString web() const;
-    /**
-     * Intended audience of the alert message.
-     * @since 25.12
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::audience
+     * \brief The description of the intended audience of the alert message.
+     * \since 25.12
      */
     [[nodiscard]] QString audience() const;
-    /**
-     * The Parameter of the alert message
-     * refer to CAP protocol v1.2
+
+    /*!
+     * Returns system-specific additional parameters associated with the alert message.
      */
     const std::vector<CAPNamedValue> &parameters() const;
-    /** The areas targeted by this CAP alert message. */
+
+    /*!
+     * Returns the areas targeted by the alert message.
+     */
     const std::vector<CAPArea> &areas() const;
-    /** System-specific codes for event typing. */
+
+    /*!
+     * Returns system-specific codes identifying the event types.
+     */
     const std::vector<CAPNamedValue> &eventCodes() const;
-    /** Additional resource files. */
+
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::resources
+     * \brief Additional resource files with supplemental information.
+     */
     const std::vector<CAPResource> &resources() const;
 
-    /** Returns @c true if there is at least one CAPArea with at least one polygon
-     *  or circle geometry (which implies that intersection tests or map display are possible).
-     *  @since 25.12
+    /*!
+     * \property KWeatherCore::CAPAlertInfo::hasGeometry
+     * \brief Whether this alert has any area geometry.
+     *
+     * \c true if there is at least one CAPArea with at least one polygon
+     * or circle geometry (which implies that intersection tests or map display are possible).
+     * \since 25.12
      */
     [[nodiscard]] bool hasGeometry() const;
 
-    ///@cond internal
+    // Setters are only for internal use by CAPParser.
+
     void setHeadline(const QString &headline);
     void setDescription(const QString &description);
     void setInstruction(const QString &instruction);
@@ -215,7 +377,6 @@ public:
     void addArea(CAPArea &&area);
     void addEventCode(CAPNamedValue &&code);
     void addResource(CAPResource &&res);
-    ///@endcond
 
     CAPAlertInfo &operator=(const CAPAlertInfo &other);
     CAPAlertInfo &operator=(CAPAlertInfo &&other) noexcept;

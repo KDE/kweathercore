@@ -17,15 +17,16 @@ namespace KWeatherCore
 {
 class LocationQueryReply;
 class LocationQueryPrivate;
-/**
- * @short Class locates current location and search locations by name
+/*!
+ * \class KWeatherCore::LocationQuery
+ * \inmodule KWeatherCore
+ * \brief The LocationQuery class locates the current location and searches locations by name.
  *
- * This is a class that locates current location (GPS or IP) and search
- * locations by name
- * ## Usage example
+ * This is a class that locates the current location (GPS or IP) and searches
+ * locations by name.
  *
  * Example usage:
- * @code
+ * \code
  * #include <KWeatherCore/LocationQuery>
  * using namespace KWeatherCore;
  *
@@ -55,34 +56,33 @@ class LocationQueryPrivate;
  *      qDebug() << "your coordinate: " << reply->result.first().latitude() << ", " << reply->result().first().replylongitude();
  * }
  * //...
- * @endcode
- *
- * @author Han Young <hanyoung@protonmail.com>
+ * \endcode
  */
 class KWEATHERCORE_EXPORT LocationQuery : public QObject
 {
     Q_OBJECT
 public:
-    /**
-     * LocationQuery
+    /*!
+     * Creates a LocationQuery with parent \a parent.
      */
     explicit LocationQuery(QObject *parent = nullptr);
     ~LocationQuery() override;
-    /**
-     * query query locations by name
-     * @param name name of location, not necessary in English
-     * @param number max numbers of query returned, the actual size could be
-     * less than @param number
+    /*!
+     * Returns the result of querying locations by name.
+     * \a name is the name of the location, not necessarily in English.
+     * \a number is the maximum number of queries returned, the actual number
+     * of queries returned may be less than this.
      */
     LocationQueryReply *query(const QString &name, int number = 30);
-    /**
-     * locate current location
+    /*!
+     * Returns the current location.
      */
     LocationQueryReply *locate();
 
-    /** Set the network access manager to use for network operations.
-     *  If not set, an instance is created internally.
-     *  Ownership is not transferred.
+    /*!
+     * Sets the network access manager to use for network operations to \a nam.
+     * If not set, an instance is created internally.
+     * Ownership is not transferred.
      */
     void setNetworkAccessManager(QNetworkAccessManager *nam);
 

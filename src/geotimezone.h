@@ -13,26 +13,28 @@ class QNetworkAccessManager;
 namespace KWeatherCore
 {
 class GeoTimezonePrivate;
-/**
- * @short Class to obtain timezone via coordinate
+/*!
+ * \class KWeatherCore::GeoTimezone
+ * \inmodule KWeatherCore
+ * \brief The GeoTimezone class is used to obtain a timezone via coordinates.
  *
- * This is a class to obtain timezone via coordinate and signals finished() with
- * a QString
- *
- * @author Han Young <hanyoung@protonmail.com>
+ * This is a class to obtain a timezone via coordinates.
+ * It emits Reply::finished when the \l timezone result is available.
  */
 class KWEATHERCORE_EXPORT GeoTimezone : public Reply
 {
     Q_OBJECT
 public:
-    /**
-     * GeoTimezone
-     * @param latitude latitude for the request location
-     * @param longitude longitude for the request location
+    /*!
+     * Creates a GeoTimezone with network access manager \a nam,
+     * the \a latitude and \a longitude of the request location,
+     * and parent \a parent.
      */
     GeoTimezone(QNetworkAccessManager *nam, double latitude, double longitude, QObject *parent = nullptr);
 
-    /** The result IANA timezone string. */
+    /*!
+     * Returns the result IANA timezone string.
+     */
     QString timezone() const;
 
 private:

@@ -14,13 +14,14 @@ class QNetworkAccessManager;
 namespace KWeatherCore
 {
 class PendingWeatherForecastPrivate;
-/**
- * @short The PendingWeatherForecast class contains the reply to an asynchronous
+/*!
+ * \class KWeatherCore::PendingWeatherForecast
+ * \inmodule KWeatherCore
+ * \brief The PendingWeatherForecast class contains the reply to an asynchronous
  * weather forecast request.
  *
- * @see WeatherForecastSource
- *
- * @author Han Young <hanyoung@protonmail.com>
+ * This class contains the reply to an asynchronous weather forecast request.
+ * \sa WeatherForecastSource
  */
 class KWEATHERCORE_EXPORT PendingWeatherForecast : public Reply
 {
@@ -28,10 +29,9 @@ class KWEATHERCORE_EXPORT PendingWeatherForecast : public Reply
 public:
     ~PendingWeatherForecast() override;
 
-    /**
-     * value pointer to the shared weather data
-     * the pointer is nullptr until finished() raised
-     * @return
+    /*!
+     * Returns a pointer to the shared weather data.
+     * The pointer is nullptr until finished() is raised.
      */
     WeatherForecast value() const;
 

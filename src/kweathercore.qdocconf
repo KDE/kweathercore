@@ -1,0 +1,30 @@
+include($KDE_DOCS/global/qt-module-defaults.qdocconf)
+
+project = KWeatherCore
+description = Query weather data
+
+documentationinheaders = true
+
+headerdirs += .
+sourcedirs += .
+excludedirs += ./qml
+
+outputformats = HTML
+
+depends += kde qtcore qtnetwork qtpositioning
+
+qhp.projects = KWeatherCore
+
+qhp.KWeatherCore.file          = kweathercore.qhp
+qhp.KWeatherCore.namespace     = org.kde.kweathercore.$QT_VERSION_TAG
+qhp.KWeatherCore.virtualFolder = kweathercore
+qhp.KWeatherCore.indexTitle    = KWeatherCore
+qhp.KWeatherCore.indexRoot     =
+
+qhp.KWeatherCore.subprojects = classes
+qhp.KWeatherCore.subprojects.classes.title = Classes
+qhp.KWeatherCore.subprojects.classes.indexTitle = KWeatherCore Classes
+qhp.KWeatherCore.subprojects.classes.selectors = class fake:headerfile
+qhp.KWeatherCore.subprojects.classes.sortPages = true
+
+tagfile = kweathercore.tags

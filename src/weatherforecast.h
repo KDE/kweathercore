@@ -8,22 +8,24 @@
 #include "dailyweatherforecast.h"
 #include <QSharedData>
 #include <kweathercore/kweathercore_export.h>
+
 namespace KWeatherCore
 {
-/**
- * @short The WeatherForecast class contains the weather information of one
- * location for days
+/*!
+ * \class KWeatherCore::WeatherForecast
+ * \inmodule KWeatherCore
+ * \brief The WeatherForecast class contains the weather information of one
+ * location for multiple days.
  *
- * @see WeatherForecastSource
- *
- * @author Han Young <hanyoung@protonmail.com>
+ * This class contains the weather information of a location for multiple days.
+ * \sa WeatherForecastSource
  */
 
 class KWEATHERCORE_EXPORT WeatherForecast
 {
 public:
-    /**
-     * construct an empty object
+    /*!
+     * Constructs an empty WeatherForecast object.
      */
     WeatherForecast();
     WeatherForecast(const WeatherForecast &other);
@@ -31,42 +33,62 @@ public:
     WeatherForecast &operator=(const WeatherForecast &other);
     WeatherForecast &operator=(WeatherForecast &&) noexcept;
     ~WeatherForecast();
-    /**
-     * convert to QJsonObject
+    /*!
+     * Returns this WeatherForecast converted to a QJsonObject.
+     * \sa fromJson
      */
     QJsonObject toJson() const;
-    /**
-     * construct from json
+
+    /*!
+     * Constructs a WeatherForecast from the QJsonObject \a obj.
+     * \sa toJson
      */
     static WeatherForecast fromJson(const QJsonObject &obj);
-    /**
-     * @return daily weather forecast
+
+    /*!
+     * Returns the daily weather forecasts.
      */
     const std::vector<DailyWeatherForecast> &dailyWeatherForecast() const;
+
+    /*!
+     * Returns the latitude.
+     */
     double latitude() const;
+
+    /*!
+     * Returns the longitude.
+     */
     double longitude() const;
-    /**
-     * @return the time this forecast object was created, this value won't
-     * change once constructed
+
+    /*!
+     * Returns the time this forecast object was created.
+     * This value won't change once constructed.
      */
     const QDateTime &createdTime() const;
-    /**
-     * IANA Time Zone ID
-     * @return
+
+    /*!
+     * Returns the IANA Time Zone ID.
      */
     const QString &timezone() const;
-    /**
-     * setCoordinate
+
+    /*!
+     * Sets the coordinates to \a latitude, \a longitude.
      */
     void setCoordinate(double latitude, double longitude);
-    /**
-     * @param timezone valid IANA Time Zone ID
+
+    /*!
+     * Sets the timezone to \a timezone, a valid IANA Time Zone ID.
      */
     void setTimezone(QString timezone);
+
+    /*!
+     * Sets the list of daily weather forecasts to \a forecast.
+     */
     void setDailyWeatherForecast(std::vector<DailyWeatherForecast> &&forecast);
 
-    /**
-     * merge HourlyWeatherForecast, new day is created when required
+    /*!
+     * Adds the HourlyWeatherForecast \a forecast to this WeatherForecast.
+     * A new day is created when required.
      */
     WeatherForecast &operator+=(HourlyWeatherForecast &&forecast);
 
