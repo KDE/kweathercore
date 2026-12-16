@@ -127,3 +127,13 @@ ecm_generate_pri_file(
 )
 install(FILES ${PRI_FILENAME}
         DESTINATION ${ECM_MKSPECS_INSTALL_DIR})
+
+ecm_add_installed_library_check(KWeatherCore
+    PACKAGE_NAME "KWeatherCore"
+    NO_PACKAGE_TARGET_NAMESPACE
+)
+
+ecm_installed_library_check_include_strings(KWeatherCore
+    HEADERS ${KWeatherCore_CamelCase_HEADERS}
+    PREFIX KWeatherCore
+)

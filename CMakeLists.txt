@@ -12,7 +12,7 @@ set(CMAKE_CXX_STANDARD 20)
 include(FeatureSummary)
 
 set(REQUIRED_QT_VERSION 6.5.0)
-set(KF_DEP_VERSION "6.15.0")
+set(KF_DEP_VERSION "6.30.0")
 
 find_package(ECM ${KF_DEP_VERSION}  NO_MODULE)
 set_package_properties(ECM PROPERTIES TYPE REQUIRED DESCRIPTION "Extra CMake Modules." URL "https://invent.kde.org/frameworks/extra-cmake-modules")
@@ -34,6 +34,7 @@ include(GenerateExportHeader)
 include(ECMSetupVersion)
 include(ECMGenerateHeaders)
 include(ECMAddQch)
+include(ECMInstalledLibraryCheck)
 
 option(BUILD_QCH "Build API documentation in QCH format (for e.g. Qt Assistant, Qt Creator & KDevelop)" OFF)
 add_feature_info(QCH ${BUILD_QCH} "API documentation in QCH format (for e.g. Qt Assistant, Qt Creator & KDevelop)")
