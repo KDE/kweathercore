@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kweathercore5\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:51+0000\n"
+"POT-Creation-Date: 2026-12-16 21:05+0000\n"
 "PO-Revision-Date: 2025-08-20 11:35+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -190,7 +190,7 @@ msgstr "Снігова злива"
 msgid "Thunderstorm with Snow Shower"
 msgstr "Громова буря зі снігом"
 
-#: kweathercore_p.h:20
+#: kweathercore_p.h:25
 #, kde-format
 msgid "Unknown"
 msgstr "Невідома"

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kweathercore\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:51+0000\n"
+"POT-Creation-Date: 2026-12-16 21:05+0000\n"
 "PO-Revision-Date: 2025-03-15 12:16+0100\n"
 "Last-Translator: Martin Hansen <mh306602@gmail.com>\n"
 "Language-Team: Norwegian Bokmål <l10n-no@nuug.no>\n"
@@ -189,7 +189,7 @@ msgstr "Snøbyger"
 msgid "Thunderstorm with Snow Shower"
 msgstr "Tordenvær med snøbyger"
 
-#: kweathercore_p.h:20
+#: kweathercore_p.h:25
 #, kde-format
 msgid "Unknown"
 msgstr "Ukjent"

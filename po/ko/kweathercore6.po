@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kweather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:51+0000\n"
+"POT-Creation-Date: 2026-12-16 21:05+0000\n"
 "PO-Revision-Date: 2025-10-09 01:05+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -187,7 +187,7 @@ msgstr "소낙눈"
 msgid "Thunderstorm with Snow Shower"
 msgstr "소낙눈을 동반한 뇌우"
 
-#: kweathercore_p.h:20
+#: kweathercore_p.h:25
 #, kde-format
 msgid "Unknown"
 msgstr "알 수 없음"

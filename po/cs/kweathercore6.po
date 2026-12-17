@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kweather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:51+0000\n"
+"POT-Creation-Date: 2026-12-16 21:05+0000\n"
 "PO-Revision-Date: 2025-12-01 10:08+0100\n"
 "Last-Translator: Vit Pelcak <vit@pelcak.org>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -187,7 +187,7 @@ msgstr "Sněhové přeháňky"
 msgid "Thunderstorm with Snow Shower"
 msgstr "Bouřka se sněhovými přeháňkami"
 
-#: kweathercore_p.h:20
+#: kweathercore_p.h:25
 #, kde-format
 msgid "Unknown"
 msgstr "Neznámý"

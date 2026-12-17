@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kweathercore6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2025-11-17 11:51+0000\n"
+"POT-Creation-Date: 2026-12-16 21:05+0000\n"
 "PO-Revision-Date: 2026-11-20 15:46+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -186,7 +186,7 @@ msgstr "Qor böroni"
 msgid "Thunderstorm with Snow Shower"
 msgstr "Qor böronli momaqaldiroq"
 
-#: kweathercore_p.h:20
+#: kweathercore_p.h:25
 #, kde-format
 msgid "Unknown"
 msgstr "Nomaʼlum"
